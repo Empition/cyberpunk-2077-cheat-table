@@ -6,16 +6,6 @@ A free table for [Cheat Engine](https://www.cheatengine.org/) with 58 entries, f
 
 > **Honest status:** tested on Linux (Proton) with the GOG version. **Not tested yet on Windows, Steam or Epic.** If you try it there, please [tell us](../../issues).
 
-## Free Cheat Engine for Linux
-
-This program does not let tables write files, and our table has to write its choices to a file. So start it from a terminal like this:
-
-```
-CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-GameModHelper.CT
-```
-
-**Please note:** this switches off a protection. Scripts in *any* table you open in that window can then change files and run commands on your PC. Use it only for tables you trust, and start the program normally for everything else.
-
 ## What you need
 
 1. Cyberpunk 2077, version 2.51
@@ -45,6 +35,16 @@ CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-Game
 The on/off cheats also work without Cheat Engine: open the Cyber Engine Tweaks menu in the game.
 
 ![The same cheats in the game](docs/images/4-in-game-menu.jpg)
+
+## Free Cheat Engine for Linux
+
+This program does not let tables write files, and our table has to write its choices to a file. So start it from a terminal like this:
+
+```
+CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-GameModHelper.CT
+```
+
+**Please note:** this switches off a protection. Scripts in *any* table you open in that window can then change files and run commands on your PC. Use it only for tables you trust, and start the program normally for everything else.
 
 ## All cheats
 
