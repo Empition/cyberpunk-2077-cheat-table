@@ -30,7 +30,7 @@ A free table for [Cheat Engine](https://www.cheatengine.org/) with 58 entries, f
 
 ![The question before anything is installed](docs/images/3-install-question.png)
 
-**6.** Start the game again, load a save, choose the game in Cheat Engine again and tick what you want. Some entries ask for a number.
+**6.** Start the game again, load a save, choose the game in Cheat Engine again and tick what you want. **Tick = on, untick = off.** Some entries ask for a number.
 
 The on/off cheats also work without Cheat Engine: open the Cyber Engine Tweaks menu in the game.
 
@@ -50,6 +50,7 @@ The on/off cheats also work without Cheat Engine: open the Cyber Engine Tweaks m
 
 ## Good to know
 
+- 43 entries are switches you can turn on and off. The other 15 do something once, such as "Edit money" or "Refill health, now".
 - All switches are off again after every game start.
 - **Do not press "Reload Mods"** in Cyber Engine Tweaks while playing. It froze the game once.
 - Double jump does not work in safe zones such as your apartment. The game blocks it there.
@@ -67,6 +68,6 @@ Delete the folder `bin/x64/plugins/cyber_engine_tweaks/mods/GameModHelperCheats`
 
 ## Who made this
 
-Made by Empition, mostly with the AI assistant Claude. Unofficial: not connected with CD PROJEKT RED, Cheat Engine or Cyber Engine Tweaks. Also on [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42622).
+Made by Empition, mostly with the AI assistant Claude. Unofficial: not connected with CD PROJEKT RED, Cheat Engine or Cyber Engine Tweaks. Also on [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42622). For Kingdom Come: Deliverance II there is [another table](https://github.com/Empition/kcd2-cheat-table).
 
 [Licence](LICENSE): free to use, change and share. **Nobody may sell it.**
