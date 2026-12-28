@@ -20,10 +20,11 @@ script = r'''
 -- Game Mod Helper table for Cyberpunk 2077. Single player only.
 -- Free for everyone, not to be sold. Needs Cyber Engine Tweaks (Windows and Linux).
 -- It does not change the game's memory. It writes your choices to a file that our game script reads.
-gmh = {on = {}, jobs = {}}
+gmh = {on = {}, jobs = {}, first = "Choose Cyberpunk2077.exe first (computer icon, top left)."}
 local MOD = "plugins/cyber_engine_tweaks/mods/GameModHelperCheats/"
 local GAMESCRIPT
 function gmh.folder()
+  if gmh.asking then return nil end
   local pid = getOpenedProcessID()
   if gmh.pid == pid and gmh.path then return gmh.path end
   gmh.why = nil
@@ -53,15 +54,16 @@ function gmh.install(path, windows)
   local new = GAMESCRIPT:match('VERSION = "([%d%.]+)"')
   if old ~= new then
     local ask = old and ("Replace our game script " .. old .. " by " .. new .. "?") or "Install our game script now?"
-    if messageDialog("Game Mod Helper", ask .. "\n\nIt goes to:\n" .. path .. "init.lua", mtConfirmation, mbYes, mbNo) ~= mrYes then
-      gmh.why = "Without the game script the cheats cannot work."; return nil
-    end
-    if windows then runCommand("cmd.exe", {"/c", "mkdir", (path:sub(1, -2):gsub("/", "\\"))}) else os.execute('mkdir -p "' .. path .. '"') end
-    f = io.open(path .. "init.lua", "wb")
-    if not f then gmh.why = "Could not write to " .. path; return nil end
-    f:write(GAMESCRIPT); f:close()
-    messageDialog("Game Mod Helper", "Done. Please restart Cyberpunk 2077 once, then the cheats work.", mtInformation, mbOK)
-    gmh.fresh = getOpenedProcessID(); gmh.why = "Restart the game first, then choose Cyberpunk2077.exe again."; return nil
+    gmh.why = "Without the game script the cheats cannot work."
+    gmh.question(ask .. "\n\nIt goes to:\n" .. path .. "init.lua", function()
+      if windows then runCommand("cmd.exe", {"/c", "mkdir", (path:sub(1, -2):gsub("/", "\\"))}) else os.execute('mkdir -p "' .. path .. '"') end
+      local g = io.open(path .. "init.lua", "wb")
+      if not g then error("Could not write to " .. path) end
+      g:write(GAMESCRIPT); g:close()
+      gmh.fresh = getOpenedProcessID(); gmh.why = "Restart the game first, then choose Cyberpunk2077.exe again."
+      return "Done. Please restart Cyberpunk 2077 once, then the cheats work."
+    end)
+    return nil
   end
   gmh.path = path; gmh.id = tonumber(gmh.status("lastjob")) or 0
   return path
@@ -75,7 +77,7 @@ function gmh.status(key)
 end
 function gmh.write()
   local path = gmh.folder()
-  if not path then error(gmh.why or "Choose Cyberpunk2077.exe first (computer icon, top left).") end
+  if not path then return gmh.stop() end
   local t = {}
   for k, v in pairs(gmh.on) do t[#t + 1] = k .. "=" .. v end
   for _, j in ipairs(gmh.jobs) do t[#t + 1] = j end
@@ -83,11 +85,92 @@ function gmh.write()
   local f = assert(io.open(path .. "state.txt", "w"))
   f:write(table.concat(t, "\n")); f:close()
 end
-function gmh.ask(title, default, low)
-  local a = inputQuery("Game Mod Helper", title, tostring(default))
-  a = a and tonumber((a:gsub(",", ".")))
-  if not a or a < (low or 1e-9) then error("nothing was changed") end
+-- The free Cheat Engine for Linux (wleeaf) has no question window for tables, it answers by itself. There the table shows its own window.
+function gmh.plain()
+  if gmh.own == nil then
+    gmh.own = false
+    if getOperatingSystem() ~= 0 then
+      local ok, f = pcall(createForm, false)
+      if ok and f then gmh.own = f.ModalResult == nil; f:destroy() end
+    end
+  end
+  return gmh.own
+end
+-- own window: text, a field for the answer (when value is given), OK and Cancel. done(answer) or done(nil)
+function gmh.window(text, value, done, yes)
+  if gmh.win then gmh.win.finish(nil) end
+  local f = createForm(false); f.Caption = "Game Mod Helper"
+  local w = {form = f}; gmh.win = w
+  w.label = createLabel(f); w.label.Caption = text
+  if value then w.edit = createEdit(f); w.edit.Text = tostring(value) end
+  function w.finish(answer)
+    if w.over then return end
+    w.over = true; gmh.win = nil
+    pcall(function() f:hide(); f:destroy() end)
+    if done then
+      local ok, why = pcall(done, answer)
+      if not ok then gmh.window(tostring(why):gsub("^.-:%d+: ", ""), nil, nil) end
+    end
+  end
+  w.ok = createButton(f); w.ok.Caption = yes or "OK"
+  w.ok.OnClick = function() w.finish(w.edit and w.edit.Text or "yes") end
+  if done then w.no = createButton(f); w.no.Caption = "Cancel"; w.no.OnClick = function() w.finish(nil) end end
+  f.OnClose = function() w.finish(nil) end
+  f.Width = 460; f.Height = 150
+  local function place()                                    -- in the middle of the Cheat Engine window, not on another screen
+    local m = getMainForm()
+    f.Left = m.Left + math.floor((m.Width - 460) / 2); f.Top = m.Top + math.floor(m.Height / 3)
+  end
+  pcall(place); f:show(); if not pcall(place) then f:centerScreen() end
+end
+-- the line of the table: some versions do not tell it to the script, then it is found by its text
+function gmh.line(rec, text)
+  if rec then return rec end
+  for _, find in ipairs({function() return getMemoryRecordByDescription(text) end, function() return getAddressList():getMemoryRecordByDescription(text) end}) do
+    local ok, r = pcall(find); if ok and r then return r end
+  end
+end
+function gmh.untick(rec)
+  if not rec then return end
+  local t = createTimer(nil, false); t.Interval = 700; t.OnTimer = function(s) s:destroy(); rec.Active = false end; t.Enabled = true
+end
+function gmh.number(a, low)
+  a = a and tonumber((tostring(a):gsub(",", ".")))
+  if not a or a < (low or 1e-9) then return nil end
   return a
+end
+-- asks for a number, then runs use(number). Cancel or a wrong number: nothing happens and the line is unticked
+function gmh.ask(title, default, low, rec, use)
+  if not gmh.folder() then return gmh.stop() end
+  if gmh.plain() then
+    gmh.window(title .. "\nFor example: " .. default, "", function(a)
+      local n = gmh.number(a, low)
+      if n then use(n) else gmh.untick(rec); if a then error("Please type a number. Nothing was changed.") end end
+    end)
+  else
+    local n = gmh.number(inputQuery("Game Mod Helper", title, tostring(default)), low)
+    if not n then error("nothing was changed") end
+    use(n)
+  end
+end
+function gmh.askset(name, title, default, rec) gmh.ask(title, default, nil, rec, function(n) gmh.set(name, n) end) end
+function gmh.askonce(name, title, default, rec) gmh.ask(title, default, 0, rec, function(n) gmh.once(name, n, rec) end) end
+-- no game or no game script: say why. While our own question is open, just wait for the answer
+function gmh.stop() if not gmh.asking then error(gmh.why or gmh.first) end end
+function gmh.untickall()
+  pcall(function() local l = getAddressList(); for i = 0, l:getCount() - 1 do local r = l:getMemoryRecord(i); if r.Active then r.Active = false end end end)
+end
+-- "Install?" question. yes() installs and returns the closing text
+function gmh.question(text, yes)
+  if gmh.plain() then
+    gmh.asking = true
+    gmh.window(text, nil, function(a)
+      gmh.untickall(); gmh.asking = nil
+      if a then gmh.window(yes(), nil, nil) end
+    end, "Yes, install")
+  elseif messageDialog("Game Mod Helper", text, mtConfirmation, mbYes, mbNo) == mrYes then
+    messageDialog("Game Mod Helper", yes(), mtInformation, mbOK)
+  end
 end
 function gmh.set(name, value) gmh.folder(); gmh.on[name] = value; gmh.write() end
 function gmh.off(name) if gmh.folder() then gmh.on[name] = nil; gmh.write() end end
@@ -95,7 +178,7 @@ function gmh.once(name, value, rec)
   gmh.folder(); gmh.id = gmh.id + 1
   gmh.jobs[#gmh.jobs + 1] = string.format("do %d %s %d", gmh.id, name, math.floor(value))
   gmh.write()
-  if rec then local t = createTimer(nil, false); t.Interval = 700; t.OnTimer = function(s) s.destroy(); rec.Active = false end; t.Enabled = true end
+  gmh.untick(rec)
 end
 GAMESCRIPT = [==[@@]==]
 '''
@@ -118,9 +201,9 @@ for title, names in groups:
     inner = ""
     for k in names:
         _, text, kind, default = info[k]
-        inner += entry(text, "gmh.set('%s', 1)" % k if kind == "bool" else "gmh.set('%s', gmh.ask('%s', %s))" % (k, text, default), "gmh.off('%s')" % k)
+        inner += entry(text, "gmh.set('%s', 1)" % k if kind == "bool" else "gmh.askset('%s', '%s', %s, gmh.line(memrec, '%s'))" % (k, text, default, text), "gmh.off('%s')" % k)
     for k, t, d in once.get(title, []):
-        inner += entry(t, "gmh.once('%s', %s, memrec)" % (k, "1" if d is None else "gmh.ask('%s', %d, 0)" % (t, d)), "")
+        inner += entry(t, "gmh.once('%s', 1, gmh.line(memrec, '%s'))" % (k, t) if d is None else "gmh.askonce('%s', '%s', %d, gmh.line(memrec, '%s'))" % (k, t, d, t), "")
     out += group(title, inner)
 open("Cyberpunk2077-GameModHelper.CT", "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="utf-8"?>\n<CheatTable CheatEngineTableVersion="45">\n<CheatEntries>\n' + out + "</CheatEntries>\n<UserdefinedSymbols/>\n<LuaScript>" + x.escape(script) + "</LuaScript>\n</CheatTable>\n")

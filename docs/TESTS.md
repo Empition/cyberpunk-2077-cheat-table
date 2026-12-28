@@ -24,3 +24,8 @@ The game autosaves by itself: "give once" changes can end up in an autosave.
 - Projectile launcher: not tested. Stealth in a fight: not tested. Wand's keyboard shortcuts: not made
 
 Installer inside the table: tried in the real Cheat Engine on Linux with a stand-in folder. The Windows path was only simulated.
+
+## Version 0.2.2, 28 Dec 2026: free Cheat Engine for Linux
+Cheat Engine for Linux 1.3.1 (wleeaf) with the real game: perk points set to 47 and back to 10, seen in the game's character menu.
+With a stand-in for the game, in 1.3.1: install question (yes and cancel), number with a comma, cancel, text instead of a number, one-time entries, untick.
+In the official 7.7.3.1 with the same stand-in: multiplier on and off, one-time entry.
