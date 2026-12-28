@@ -1,0 +1,926 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+<CheatEntries>
+<CheatEntry><ID>17</ID><Description>"Player"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>1</ID><Description>"Unlimited health"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('health', 1)
+[DISABLE]
+gmh.off('health')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>2</ID><Description>"Health regeneration rate (x)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('healthregen', gmh.ask('Health regeneration rate (x)', 2))
+[DISABLE]
+gmh.off('healthregen')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>3</ID><Description>"Unlimited stamina"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('stamina', 1)
+[DISABLE]
+gmh.off('stamina')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>4</ID><Description>"Stamina regeneration rate (x)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('staminaregen', gmh.ask('Stamina regeneration rate (x)', 2))
+[DISABLE]
+gmh.off('staminaregen')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>5</ID><Description>"Stamina consumption rate (%)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('staminause', gmh.ask('Stamina consumption rate (%)', 50))
+[DISABLE]
+gmh.off('staminause')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>6</ID><Description>"Unlimited RAM"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('ram', 1)
+[DISABLE]
+gmh.off('ram')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>7</ID><Description>"RAM regeneration rate (x)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('ramregen', gmh.ask('RAM regeneration rate (x)', 2))
+[DISABLE]
+gmh.off('ramregen')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>8</ID><Description>"RAM consumption rate (%)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('ramuse', gmh.ask('RAM consumption rate (%)', 50))
+[DISABLE]
+gmh.off('ramuse')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>9</ID><Description>"Stealth mode (attacking gives you away)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('stealth', 1)
+[DISABLE]
+gmh.off('stealth')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>10</ID><Description>"Max carrying weight, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('carry', gmh.ask('Max carrying weight, set to', 1000))
+[DISABLE]
+gmh.off('carry')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>11</ID><Description>"Movement speed multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('speed', gmh.ask('Movement speed multiplier', 1.5))
+[DISABLE]
+gmh.off('speed')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>12</ID><Description>"Super jump"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('superjump', 1)
+[DISABLE]
+gmh.off('superjump')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>13</ID><Description>"Unlimited double jump (not in safe zones)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('doublejump', 1)
+[DISABLE]
+gmh.off('doublejump')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>14</ID><Description>"Defence multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('defense', gmh.ask('Defence multiplier', 5))
+[DISABLE]
+gmh.off('defense')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>15</ID><Description>"Refill health, now"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('refillhealth', 1, memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>16</ID><Description>"Refill RAM, now"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('refillram', 1, memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+<CheatEntry><ID>27</ID><Description>"Inventory"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>18</ID><Description>"Unlimited items and ammo (use one: it fills up)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('moreitems', 1)
+[DISABLE]
+gmh.off('moreitems')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>19</ID><Description>"Items do not decrease"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('items', 1)
+[DISABLE]
+gmh.off('items')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>20</ID><Description>"Healing items: no cooldown"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('healing', 1)
+[DISABLE]
+gmh.off('healing')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>21</ID><Description>"Grenades: no cooldown"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('grenades', 1)
+[DISABLE]
+gmh.off('grenades')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>22</ID><Description>"Projectile launcher: no cooldown"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('launcher', 1)
+[DISABLE]
+gmh.off('launcher')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>23</ID><Description>"Unlimited components"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('components', 1)
+[DISABLE]
+gmh.off('components')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>24</ID><Description>"Unlimited quickhack components"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('quickhackparts', 1)
+[DISABLE]
+gmh.off('quickhackparts')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>25</ID><Description>"Edit money, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('money', gmh.ask('Edit money, set to', 100000, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>26</ID><Description>"Add components, every kind"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('addparts', gmh.ask('Add components, every kind', 1000, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+<CheatEntry><ID>45</ID><Description>"Stats"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>28</ID><Description>"Unlimited XP (at the next XP you gain)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('maxxp', 1)
+[DISABLE]
+gmh.off('maxxp')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>29</ID><Description>"XP multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('xp', gmh.ask('XP multiplier', 5))
+[DISABLE]
+gmh.off('xp')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>30</ID><Description>"Unlimited street cred (at the next gain)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('maxcred', 1)
+[DISABLE]
+gmh.off('maxcred')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>31</ID><Description>"Street cred multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('cred', gmh.ask('Street cred multiplier', 5))
+[DISABLE]
+gmh.off('cred')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>32</ID><Description>"Max skill progression (at the next gain)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('maxskill', 1)
+[DISABLE]
+gmh.off('maxskill')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>33</ID><Description>"Skill progression multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('skillxp', gmh.ask('Skill progression multiplier', 5))
+[DISABLE]
+gmh.off('skillxp')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>34</ID><Description>"Ignore cyberware capacity"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('capacity', 1)
+[DISABLE]
+gmh.off('capacity')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>35</ID><Description>"Edit attribute points, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('attributes', gmh.ask('Edit attribute points, set to', 10, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>36</ID><Description>"Edit perk points, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('perks', gmh.ask('Edit perk points, set to', 10, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>37</ID><Description>"Edit relic points, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('relic', gmh.ask('Edit relic points, set to', 10, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>38</ID><Description>"Edit player level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('level', gmh.ask('Edit player level, set to', 60, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>39</ID><Description>"Edit street cred level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('streetcred', gmh.ask('Edit street cred level, set to', 50, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>40</ID><Description>"Edit Headhunter skill level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('headhunter', gmh.ask('Edit Headhunter skill level, set to', 60, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>41</ID><Description>"Edit Netrunner skill level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('netrunner', gmh.ask('Edit Netrunner skill level, set to', 60, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>42</ID><Description>"Edit Shinobi skill level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('shinobi', gmh.ask('Edit Shinobi skill level, set to', 60, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>43</ID><Description>"Edit Solo skill level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('solo', gmh.ask('Edit Solo skill level, set to', 60, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>44</ID><Description>"Edit Engineer skill level, set to"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('engineer', gmh.ask('Edit Engineer skill level, set to', 60, 0), memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+<CheatEntry><ID>49</ID><Description>"Weapons"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>46</ID><Description>"No reload"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('noreload', 1)
+[DISABLE]
+gmh.off('noreload')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>47</ID><Description>"Super accuracy"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('accuracy', 1)
+[DISABLE]
+gmh.off('accuracy')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>48</ID><Description>"No recoil"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('norecoil', 1)
+[DISABLE]
+gmh.off('norecoil')
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+<CheatEntry><ID>52</ID><Description>"Enemies"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>50</ID><Description>"One-hit kills (off in cars and fist fights)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('onehit', 1)
+[DISABLE]
+gmh.off('onehit')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>51</ID><Description>"Damage multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('damage', gmh.ask('Damage multiplier', 5))
+[DISABLE]
+gmh.off('damage')
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+<CheatEntry><ID>57</ID><Description>"Game"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>53</ID><Description>"Freeze Breach Protocol timer"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('breach', 1)
+[DISABLE]
+gmh.off('breach')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>54</ID><Description>"Freeze daytime"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('freezetime', 1)
+[DISABLE]
+gmh.off('freezetime')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>55</ID><Description>"Game speed (0.5 = half)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('gamespeed', gmh.ask('Game speed (0.5 = half)', 0.5))
+[DISABLE]
+gmh.off('gamespeed')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>56</ID><Description>"Advance 1 hour, now"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.once('hour', 1, memrec)
+[DISABLE]
+
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+<CheatEntry><ID>65</ID><Description>"Extra (not in Wand)"</Description><Options moHideChildren="0"/><GroupHeader>1</GroupHeader><CheatEntries>
+<CheatEntry><ID>58</ID><Description>"Endless ammo (reserve stays the same)"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('ammo', 1)
+[DISABLE]
+gmh.off('ammo')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>59</ID><Description>"Unlimited Sandevistan, Berserk, camo"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('cyberware', 1)
+[DISABLE]
+gmh.off('cyberware')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>60</ID><Description>"Unlimited oxygen"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('oxygen', 1)
+[DISABLE]
+gmh.off('oxygen')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>61</ID><Description>"Money does not go down"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('money', 1)
+[DISABLE]
+gmh.off('money')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>62</ID><Description>"Jump height multiplier"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('jump', gmh.ask('Jump height multiplier', 2))
+[DISABLE]
+gmh.off('jump')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>63</ID><Description>"No fall damage"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('nofall', 1)
+[DISABLE]
+gmh.off('nofall')
+</AssemblerScript></CheatEntry>
+<CheatEntry><ID>64</ID><Description>"Police ignores you"</Description><VariableType>Auto Assembler Script</VariableType><AssemblerScript>{$lua}
+if syntaxcheck then return end
+[ENABLE]
+gmh.set('nopolice', 1)
+[DISABLE]
+gmh.off('nopolice')
+</AssemblerScript></CheatEntry>
+</CheatEntries></CheatEntry>
+</CheatEntries>
+<UserdefinedSymbols/>
+<LuaScript>
+-- Game Mod Helper table for Cyberpunk 2077. Single player only.
+-- Free for everyone, not to be sold. Needs Cyber Engine Tweaks (Windows and Linux).
+-- It does not change the game's memory. It writes your choices to a file that our game script reads.
+gmh = {on = {}, jobs = {}}
+local MOD = "plugins/cyber_engine_tweaks/mods/GameModHelperCheats/"
+local GAMESCRIPT
+function gmh.folder()
+  local pid = getOpenedProcessID()
+  if gmh.pid == pid and gmh.path then return gmh.path end
+  gmh.why = nil
+  gmh.pid, gmh.path, gmh.on, gmh.jobs, gmh.id = pid, nil, {}, {}, 0
+  if not pid or pid == 0 then return nil end
+  if gmh.fresh == pid then gmh.why = "Restart the game first, then choose Cyberpunk2077.exe again."; return nil end
+  local bases = {}                                          -- the folder with Cyberpunk2077.exe
+  local windows = getOperatingSystem() == 0
+  if windows then
+    for _, m in ipairs(enumModules(pid) or {}) do
+      if m.Name:lower() == "cyberpunk2077.exe" then bases[1] = m.PathToFile:gsub("\\", "/"):match("^(.*/)") end
+    end
+  else
+    for i, p in ipairs({"", "bin/x64/", "../../bin/x64/"}) do bases[i] = "/proc/" .. pid .. "/cwd/" .. p end
+  end
+  for _, base in ipairs(bases) do
+    local f = io.open(base .. "plugins/cyber_engine_tweaks.asi", "rb")
+    if f then f:close(); return gmh.install(base .. MOD, windows) end
+  end
+  if bases[1] then gmh.why = "Cyber Engine Tweaks was not found in this game. Install it first, start the game once, then try again." end
+end
+-- puts our game script (the text at the end of this table) next to Cyber Engine Tweaks, only after you said yes
+function gmh.install(path, windows)
+  local f = io.open(path .. "init.lua", "rb")
+  local old = f and f:read("*a"):match('VERSION = "([%d%.]+)"')
+  if f then f:close() end
+  local new = GAMESCRIPT:match('VERSION = "([%d%.]+)"')
+  if old ~= new then
+    local ask = old and ("Replace our game script " .. old .. " by " .. new .. "?") or "Install our game script now?"
+    if messageDialog("Game Mod Helper", ask .. "\n\nIt goes to:\n" .. path .. "init.lua", mtConfirmation, mbYes, mbNo) ~= mrYes then
+      gmh.why = "Without the game script the cheats cannot work."; return nil
+    end
+    if windows then runCommand("cmd.exe", {"/c", "mkdir", (path:sub(1, -2):gsub("/", "\\"))}) else os.execute('mkdir -p "' .. path .. '"') end
+    f = io.open(path .. "init.lua", "wb")
+    if not f then gmh.why = "Could not write to " .. path; return nil end
+    f:write(GAMESCRIPT); f:close()
+    messageDialog("Game Mod Helper", "Done. Please restart Cyberpunk 2077 once, then the cheats work.", mtInformation, mbOK)
+    gmh.fresh = getOpenedProcessID(); gmh.why = "Restart the game first, then choose Cyberpunk2077.exe again."; return nil
+  end
+  gmh.path = path; gmh.id = tonumber(gmh.status("lastjob")) or 0
+  return path
+end
+function gmh.status(key)
+  local path = gmh.folder()
+  local f = path and io.open(path .. "status.txt", "r")
+  if not f then return nil end
+  local t = f:read("*a"); f:close()
+  return t:match(key .. "=([^\n]*)")
+end
+function gmh.write()
+  local path = gmh.folder()
+  if not path then error(gmh.why or "Choose Cyberpunk2077.exe first (computer icon, top left).") end
+  local t = {}
+  for k, v in pairs(gmh.on) do t[#t + 1] = k .. "=" .. v end
+  for _, j in ipairs(gmh.jobs) do t[#t + 1] = j end
+  t[#t + 1] = "END\n"
+  local f = assert(io.open(path .. "state.txt", "w"))
+  f:write(table.concat(t, "\n")); f:close()
+end
+function gmh.ask(title, default, low)
+  local a = inputQuery("Game Mod Helper", title, tostring(default))
+  a = a and tonumber((a:gsub(",", ".")))
+  if not a or a &lt; (low or 1e-9) then error("nothing was changed") end
+  return a
+end
+function gmh.set(name, value) gmh.folder(); gmh.on[name] = value; gmh.write() end
+function gmh.off(name) if gmh.folder() then gmh.on[name] = nil; gmh.write() end end
+function gmh.once(name, value, rec)
+  gmh.folder(); gmh.id = gmh.id + 1
+  gmh.jobs[#gmh.jobs + 1] = string.format("do %d %s %d", gmh.id, name, math.floor(value))
+  gmh.write()
+  if rec then local t = createTimer(nil, false); t.Interval = 700; t.OnTimer = function(s) s.destroy(); rec.Active = false end; t.Enabled = true end
+end
+GAMESCRIPT = [==[-- Game Mod Helper: single-player cheats for Cyberpunk 2077 (needs Cyber Engine Tweaks).
+-- Own work, uses only the game's own script functions. Free for everyone, not to be sold. See LICENSE.
+-- The Cheat Engine table writes "state.txt" in this folder. This script reads it and answers in "status.txt".
+local VERSION = "0.2.1"
+local TAG = "GameModHelper"
+
+local S = {}                 -- what is switched on: name -&gt; number
+local seen, lastJob = {}, 0  -- what the table file said last
+local mods, keep = {}, {}    -- our stat modifiers, amounts to keep
+local clock, fast, slow, beat, message, draw, own = 0, 0, 0, 0, "", false, false
+local cetOpen = false
+
+-- name, text, kind (bool or number), default number. A line with only a text starts a new group
+local LIST = {
+  {"Player"},
+  {"health", "Unlimited health", "bool"},
+  {"healthregen", "Health regeneration rate (x)", "number", 2},
+  {"stamina", "Unlimited stamina", "bool"},
+  {"staminaregen", "Stamina regeneration rate (x)", "number", 2},
+  {"staminause", "Stamina consumption rate (%)", "number", 50},
+  {"ram", "Unlimited RAM", "bool"},
+  {"ramregen", "RAM regeneration rate (x)", "number", 2},
+  {"ramuse", "RAM consumption rate (%)", "number", 50},
+  {"stealth", "Stealth mode (attacking gives you away)", "bool"},
+  {"carry", "Max carrying weight, set to", "number", 1000},
+  {"speed", "Movement speed multiplier", "number", 1.5},
+  {"superjump", "Super jump", "bool"},
+  {"doublejump", "Unlimited double jump (not in safe zones)", "bool"},
+  {"defense", "Defence multiplier", "number", 5},
+  {"Inventory"},
+  {"moreitems", "Unlimited items and ammo (use one: it fills up)", "bool"},
+  {"items", "Items do not decrease", "bool"},
+  {"healing", "Healing items: no cooldown", "bool"},
+  {"grenades", "Grenades: no cooldown", "bool"},
+  {"launcher", "Projectile launcher: no cooldown", "bool"},
+  {"components", "Unlimited components", "bool"},
+  {"quickhackparts", "Unlimited quickhack components", "bool"},
+  {"Stats"},
+  {"maxxp", "Unlimited XP (at the next XP you gain)", "bool"},
+  {"xp", "XP multiplier", "number", 5},
+  {"maxcred", "Unlimited street cred (at the next gain)", "bool"},
+  {"cred", "Street cred multiplier", "number", 5},
+  {"maxskill", "Max skill progression (at the next gain)", "bool"},
+  {"skillxp", "Skill progression multiplier", "number", 5},
+  {"capacity", "Ignore cyberware capacity", "bool"},
+  {"Weapons"},
+  {"noreload", "No reload", "bool"},
+  {"accuracy", "Super accuracy", "bool"},
+  {"norecoil", "No recoil", "bool"},
+  {"Enemies"},
+  {"onehit", "One-hit kills (off in cars and fist fights)", "bool"},
+  {"damage", "Damage multiplier", "number", 5},
+  {"Game"},
+  {"breach", "Freeze Breach Protocol timer", "bool"},
+  {"freezetime", "Freeze daytime", "bool"},
+  {"gamespeed", "Game speed (0.5 = half)", "number", 0.5},
+  {"Extra (not in Wand)"},
+  {"ammo", "Endless ammo (reserve stays the same)", "bool"},
+  {"cyberware", "Unlimited Sandevistan, Berserk, camo", "bool"},
+  {"oxygen", "Unlimited oxygen", "bool"},
+  {"money", "Money does not go down", "bool"},
+  {"jump", "Jump height multiplier", "number", 2},
+  {"nofall", "No fall damage", "bool"},
+  {"nopolice", "Police ignores you", "bool"},
+}
+local LIMIT = {xp={1,1000}, cred={1,1000}, skillxp={1,1000}, damage={0.1,10000}, defense={0.1,10000}, carry={1,1000000},
+  speed={0.5,5}, jump={0.5,10}, gamespeed={0.1,5}, healthregen={1,100}, staminaregen={1,100}, ramregen={1,100}, staminause={1,100}, ramuse={1,100}}
+local KNOWN = {}
+for _, c in ipairs(LIST) do if c[2] then KNOWN[c[1]] = c end end
+
+local SKILLS = {headhunter="CoolSkill", netrunner="IntelligenceSkill", shinobi="ReflexesSkill", solo="StrengthSkill", engineer="TechnicalAbilitySkill"}
+local POINTS = {perks="Primary", attributes="Attribute", relic="Espionage"}
+local PARTS = {"Items.CommonMaterial1", "Items.UncommonMaterial1", "Items.RareMaterial1", "Items.RareMaterial2", "Items.EpicMaterial1",
+  "Items.EpicMaterial2", "Items.LegendaryMaterial1", "Items.LegendaryMaterial2"}
+local QPARTS = {"Items.QuickHackUncommonMaterial1", "Items.QuickHackRareMaterial1", "Items.QuickHackEpicMaterial1", "Items.QuickHackLegendaryMaterial1"}
+local STEADY = {accuracy = {"SpreadDefaultX", "SpreadDefaultY", "SpreadMinX", "SpreadMinY", "SpreadMaxX", "SpreadMaxY", "SpreadChangePerShot",
+    "SpreadAdsDefaultX", "SpreadAdsDefaultY", "SpreadAdsMinX", "SpreadAdsMinY", "SpreadAdsMaxX", "SpreadAdsMaxY", "SpreadAdsChangePerShot"},
+  norecoil = {"RecoilKickMin", "RecoilKickMax", "RecoilKickMinADS", "RecoilKickMaxADS"}}
+
+local function tell(t) message = t; print("[GameModHelper] " .. t) end
+local function player()
+  local p = Game.GetPlayer()
+  if not p or not IsDefined(p) then return nil end
+  if Game.GetSystemRequestsHandler():IsPreGame() then return nil end
+  return p
+end
+local function item(name) return ItemID.FromTDBID(TweakDBID.new(name)) end
+local function moneyID() return MarketSystem.Money() end
+
+local function set(name, value)
+  local c = KNOWN[name]
+  if not c then return end
+  value = tonumber(value) or 0
+  if value ~= value then value = 0 end
+  if c[3] == "bool" then value = value ~= 0 and 1 or 0
+  elseif value ~= 0 then value = math.max(LIMIT[name][1], math.min(LIMIT[name][2], value)) end
+  if value == 0 then S[name] = nil else S[name] = value end
+  keep[name] = nil
+end
+
+-- stat modifiers: they are not saved in your save file and are put back after loading
+local function stat(p, key, statType, kind, value)
+  local id = p:GetEntityID()
+  local old = mods[key]
+  if old and old.value == value then return end
+  if old then Game.GetStatsSystem():RemoveModifier(id, old.mod); mods[key] = nil end
+  if value then
+    local m = RPGManager.CreateStatModifier(gamedataStatType[statType], gameStatModifierType[kind], value)
+    if Game.GetStatsSystem():AddModifier(id, m) then mods[key] = {mod = m, value = value} end
+  end
+end
+
+local function fill(p, ...)
+  local pools, id = Game.GetStatPoolsSystem(), p:GetEntityID()
+  for _, n in ipairs({...}) do pools:RequestSettingStatPoolMaxValue(id, gamedataStatPoolType[n], p) end
+end
+
+local function hold(p, name, ids)
+  if not S[name] then keep[name] = nil; return end
+  local T = Game.GetTransactionSystem()
+  keep[name] = keep[name] or {}
+  for i, id in ipairs(ids) do
+    local now, want = T:GetItemQuantity(p, id), keep[name][i]
+    if not want or now &gt; want then keep[name][i] = now
+    elseif now &lt; want then T:GiveItem(p, id, want - now) end
+  end
+end
+
+-- weapon in your hand: these numbers become 0 while the cheat is on
+local steady = {}
+local function weapon(p)
+  local w = Game.GetTransactionSystem():GetItemInSlot(p, "AttachmentSlots.WeaponRight")
+  if w and IsDefined(w) and WeaponObject.IsRanged(w:GetItemID()) then return w end
+end
+local function steady_weapon(p, name)
+  local w = S[name] and weapon(p)
+  local id = w and w:GetItemData():GetStatsObjectID()
+  local key, old = id and tostring(w:GetEntityID().hash), steady[name]
+  if old and old.key == key then return end
+  local Z = Game.GetStatsSystem()
+  if old then for _, m in ipairs(old.mods) do Z:RemoveModifier(old.id, m) end; steady[name] = nil end
+  if not id then return end
+  local list = {}
+  for _, n in ipairs(STEADY[name]) do
+    local m = RPGManager.CreateStatModifier(gamedataStatType[n], gameStatModifierType.Multiplier, 0)
+    if Z:AddModifier(id, m) then list[#list + 1] = m end
+  end
+  steady[name] = {key = key, id = id, mods = list}
+end
+
+-- gives back a part of what was used, and adds to what comes back by itself
+local last = {}
+local function rate(p, name, pool, faster)
+  if not S[name] and not S[faster] then last[name] = nil; return end
+  local Z, id, kind = Game.GetStatPoolsSystem(), p:GetEntityID(), gamedataStatPoolType[pool]
+  local now, before = Z:GetStatPoolValue(id, kind, false), last[name]
+  local back = 0
+  if before and S[name] and now &lt; before - 0.001 then back = (before - now) * (1 - S[name] / 100)
+  elseif before and S[faster] and now &gt; before + 0.001 then back = (now - before) * (S[faster] - 1) end
+  if back &gt; 0 then
+    back = math.min(back, Z:GetStatPoolMaxPointValue(id, kind) - now)
+    Z:RequestChangingStatPoolValue(id, kind, back, p, false, false)
+    now = now + back
+  end
+  last[name] = now
+end
+
+-- everything in the backpack that you have more than one of
+local bag
+local function watch_bag(p)
+  if not (S.items or S.moreitems) then bag = nil; return end
+  local T, new = Game.GetTransactionSystem(), {}
+  local _, list = T:GetItemList(p)
+  for _, d in ipairs(list or {}) do
+    local id, n = d:GetID(), d:GetQuantity()
+    if n &gt; 1 and not d:HasTag("Quest") and tostring(id.id) ~= tostring(moneyID().id) then new[tostring(id.id) .. tostring(id.rng_seed)] = {id, n} end
+  end
+  for k, old in pairs(bag or {}) do
+    local n = new[k] and new[k][2] or T:GetItemQuantity(p, old[1])
+    if n &lt; old[2] and not (S.moreitems and old[2] &gt;= 9999 and not S.items) then
+      local want = S.moreitems and math.max(9999, old[2]) or old[2]
+      T:GiveItem(p, old[1], want - n); new[k] = {old[1], T:GetItemQuantity(p, old[1])}
+    end
+  end
+  bag = new
+end
+
+local partIDs, quickIDs, breach
+local function every_tenth(p)
+  if S.stamina then fill(p, "Stamina") end
+  if S.ram then fill(p, "Memory") end
+  if S.oxygen then fill(p, "Oxygen") end
+  if S.healing then fill(p, "HealingItemsCharges") end
+  if S.grenades then fill(p, "GrenadesCharges") end
+  if S.launcher then fill(p, "ProjectileLauncherCharges") end
+  rate(p, "staminause", "Stamina", "staminaregen"); rate(p, "ramuse", "Memory")
+  if S.breach and breach and IsDefined(breach) then breach:PauseTheTimer() end
+  if S.noreload then
+    local w = weapon(p)
+    if w then
+      local full = WeaponObject.GetMagazineCapacity(w)
+      if WeaponObject.HasAvailableAmmoInInventory(w) and WeaponObject.GetMagazineAmmoCount(w) &lt; full then
+        local e = SetAmmoCountEvent.new()
+        e.ammoTypeID, e.count = WeaponObject.GetAmmoType(w), full
+        w:QueueEvent(e)
+      end
+    end
+  end
+  if S.cyberware then fill(p, "SandevistanCharge", "BerserkCharge", "OpticalCamoCharges", "CWMaskCharges") end
+end
+
+local was = {}
+local function every_half(p)
+  local id, G = p:GetEntityID(), Game.GetGodModeSystem()
+  if S.health then
+    if not G:HasGodMode(id, gameGodModeType.Invulnerable) then G:AddGodMode(id, gameGodModeType.Invulnerable, TAG) end
+    fill(p, "Health")
+  elseif was.health then G:RemoveGodMode(id, gameGodModeType.Invulnerable, TAG) end
+  local FX = "GameplayRestriction.InfiniteAmmo"
+  if S.ammo then
+    if not StatusEffectSystem.ObjectHasStatusEffect(p, FX) then StatusEffectHelper.ApplyStatusEffect(p, FX) end
+  elseif was.ammo then StatusEffectHelper.RemoveStatusEffect(p, FX) end
+  if S.stealth then if not p:IsInvisible() then p:SetInvisible(true) end
+  elseif was.stealth then p:SetInvisible(false) end
+  if S.nopolice or was.nopolice then
+    local P = Game.GetScriptableSystemsContainer():Get("PreventionSystem")
+    if P then P:TogglePreventionSystem(not S.nopolice) end
+  end
+  if S.carry and S.carry ~= was.carry then
+    local base = Game.GetStatsSystem():GetStatValue(id, gamedataStatType.CarryCapacity) - (mods.carry and mods.carry.value or 0)
+    stat(p, "carry", "CarryCapacity", "Additive", S.carry - base)
+  elseif not S.carry then stat(p, "carry") end
+  stat(p, "healthregen1", "HealthInCombatRegenRate", "Multiplier", S.healthregen)
+  stat(p, "healthregen2", "HealthOutOfCombatRegenRate", "Multiplier", S.healthregen)
+  stat(p, "ramregen", "MemoryRegenRate", "Multiplier", S.ramregen)
+  stat(p, "capacity", "HumanityAllocated", "Additive", S.capacity and -10000 or nil)    -- everything counts as free
+  steady_weapon(p, "accuracy"); steady_weapon(p, "norecoil"); watch_bag(p)
+  stat(p, "speed", "MaxSpeed", "Multiplier", S.speed)
+  stat(p, "jump", "JumpHeight", "Multiplier", S.jump or (S.superjump and 3) or nil)          -- 0 on the ground, the game fills it in during a jump
+  stat(p, "doublejump", "HasDoubleJump", "Additive", S.doublejump)
+  stat(p, "nofall", "FallDamageReduction", "Additive", S.nofall and 100 or nil)
+  local T = Game.GetTimeSystem()
+  if S.gamespeed then if was.gamespeed ~= S.gamespeed then T:SetTimeDilation(TAG, S.gamespeed) end
+  elseif was.gamespeed then T:UnsetTimeDilation(TAG) end
+  if S.freezetime then if not T:IsPausedState() then T:SetPausedState(true, TAG) end
+  elseif was.freezetime then T:SetPausedState(false, TAG) end
+  if was.breach and not S.breach and breach and IsDefined(breach) then breach:ResumeTheTimer() end
+  if not partIDs then
+    partIDs, quickIDs = {}, {}
+    for i, n in ipairs(PARTS) do partIDs[i] = item(n) end
+    for i, n in ipairs(QPARTS) do quickIDs[i] = item(n) end
+  end
+  hold(p, "components", partIDs); hold(p, "quickhackparts", quickIDs)
+  hold(p, "money", {moneyID()})
+  was = {}
+  for k, v in pairs(S) do was[k] = v end
+end
+
+-- setting a level gives and takes no points. The game hands some out a moment later, so they are put back twice
+local points
+local function put_back(p)
+  if not points then return end
+  local D = PlayerDevelopmentSystem.GetData(p)
+  for n, t in pairs(POINTS) do
+    local k = gamedataDevelopmentPointType[t]
+    D:AddDevelopmentPoints(points[n] - D:GetDevPoints(k), k)
+  end
+  if clock &gt; points.till then points = nil end
+end
+
+-- things that happen once
+local function job(name, value)
+  local p = player()
+  if not p then return tell("Load a save first") end
+  value = math.floor(tonumber(value) or 0)
+  local D = PlayerDevelopmentSystem.GetData(p)
+  local why = telemetryLevelGainReason.Ignore
+  local T = Game.GetTransactionSystem()
+  if name == "money" and value &gt;= 0 then
+    value = math.min(value, 999999999)
+    local diff = value - T:GetItemQuantity(p, moneyID())
+    keep.money = nil
+    if diff &gt; 0 then T:GiveItem(p, moneyID(), diff) elseif diff &lt; 0 then T:RemoveItem(p, moneyID(), -diff) end
+    tell("Money set to " .. value)
+  elseif name == "addparts" and value &gt;= 1 then
+    for _, l in ipairs({PARTS, QPARTS}) do for _, n in ipairs(l) do T:GiveItem(p, item(n), math.min(value, 9999)) end end
+    tell("Components added, each: " .. math.min(value, 9999))
+  elseif name == "refillhealth" then fill(p, "Health"); tell("Health refilled")
+  elseif name == "refillram" then fill(p, "Memory"); tell("RAM refilled")
+  elseif name == "hour" then
+    local C = Game.GetTimeSystem()
+    C:SetGameTimeBySeconds(math.floor(C:GetGameTimeStamp()) + 3600); tell("One hour later")
+  elseif POINTS[name] and value &gt;= 0 then
+    value = math.min(value, 999)
+    local kind = gamedataDevelopmentPointType[POINTS[name]]
+    D:AddDevelopmentPoints(value - D:GetDevPoints(kind), kind)
+    if points then points[name] = value end
+    tell("Points set (" .. name .. "): " .. value)
+  elseif (name == "level" or name == "streetcred" or SKILLS[name]) and value &gt;= 1 then
+    local kind = gamedataProficiencyType[name == "level" and "Level" or name == "streetcred" and "StreetCred" or SKILLS[name]]
+    value = math.min(value, D:GetProficiencyMaxLevel(kind))
+    if not points then
+      points = {}
+      for n, t in pairs(POINTS) do points[n] = D:GetDevPoints(gamedataDevelopmentPointType[t]) end
+    end
+    points.till = clock + 1.5
+    own = true
+    local ok, err = pcall(function() D:SetLevel(kind, value, why) end)
+    own = false
+    put_back(p)
+    tell(ok and (name .. " set to " .. value) or ("Failed: " .. tostring(err)))
+  else tell("Not understood: " .. tostring(name)) end
+end
+
+local function read_table()
+  local f = io.open("state.txt", "r")
+  if not f then return end
+  local text = f:read("*a"); f:close()
+  if not text:find("END", 1, true) then return end          -- still being written
+  local now = {}
+  for k, v in text:gmatch("(%w+)=([%d%.%-]+)") do if KNOWN[k] then now[k] = v end end
+  for k in pairs(KNOWN) do if now[k] ~= seen[k] then set(k, now[k] or 0) end end
+  seen = now
+  for id, n, v in text:gmatch("do (%d+) (%w+) ([%d%.%-]+)") do
+    id = tonumber(id)
+    if id &gt; lastJob then lastJob = id; job(n, v) end
+  end
+end
+
+local function write_status(p)
+  local f = io.open("status.txt", "w")
+  if not f then return end
+  beat = beat + 1
+  f:write("beat=", beat, "\nversion=", VERSION, "\ningame=", p and 1 or 0, "\nlastjob=", lastJob, "\nmessage=", message, "\n")
+  for k, v in pairs(S) do f:write("on ", k, "=", v, "\n") end
+  f:write("END\n"); f:close()
+end
+
+registerForEvent("onInit", function()
+  for _, n in ipairs({"state.txt", "status.txt"}) do local f = io.open(n, "w"); if f then f:close() end end   -- every game start begins with all cheats off
+  Override("PlayerDevelopmentData", "AddExperience", function(self, amount, kind, reason, debug, wrapped)
+    local k = 1
+    if not own then
+      if kind == gamedataProficiencyType.Level then k = S.maxxp and 1e8 or S.xp or 1
+      elseif kind == gamedataProficiencyType.StreetCred then k = S.maxcred and 1e8 or S.cred or 1
+      else k = S.maxskill and 1e8 or S.skillxp or 1 end
+    end
+    if k ~= 1 then amount = math.floor(math.min(amount * k, 100000000)) end
+    return wrapped(amount, kind, reason, debug)
+  end)
+  ObserveAfter("DamageSystem", "ProcessLocalizedDamage", function(_, hit)
+    if not (S.damage or S.defense or S.onehit) or not hit or not hit.attackComputed then return end
+    local from, to = hit.attackData and hit.attackData:GetInstigator(), hit.target
+    if (S.damage or S.onehit) and from and from:IsPlayer() and to and not to:IsPlayer() then
+      hit.attackComputed:MultAttackValue(S.onehit and 1000000 or S.damage)
+    end
+    if S.defense and to and to:IsPlayer() then hit.attackComputed:MultAttackValue(1 / S.defense) end
+  end)
+  ObserveAfter("DoubleJumpEvents", "OnEnter", function(_, context)
+    if S.doublejump then context:SetPermanentIntParameter("currentNumberOfJumps", 0, true) end
+  end)
+  ObserveAfter("HackingMinigameGameController", "OnInitialize", function(this) breach = this end)
+  Observe("HackingMinigameGameController", "OnUninitialize", function() breach = nil end)
+  Observe("PlayerPuppet", "OnGameAttached", function() mods, keep, was, steady, last, bag, breach = {}, {}, {}, {}, {}, nil, nil end)      -- a save was loaded: put everything back
+  draw = true
+  tell("ready, version " .. VERSION)
+end)
+
+local function safely(f, ...)
+  local ok, err = pcall(f, ...)
+  if not ok then tell("Error: " .. tostring(err):sub(1, 160)) end
+end
+
+registerForEvent("onUpdate", function(dt)
+  if not draw then return end
+  clock = clock + dt
+  if clock - fast &lt; 0.1 then return end
+  fast = clock
+  local p = player()
+  if p then safely(every_tenth, p) end
+  if clock - slow &gt;= 0.5 then
+    slow = clock
+    safely(read_table)
+    if p then safely(put_back, p); safely(every_half, p) end
+    safely(write_status, p)
+  end
+end)
+
+registerForEvent("onShutdown", function()
+  local p = player()
+  if p then S = {}; pcall(every_half, p) end
+end)
+
+for _, c in ipairs(LIST) do
+  if c[2] then registerHotkey(TAG .. c[1], c[2], function()
+    set(c[1], S[c[1]] and 0 or (c[4] or 1)); tell(c[2] .. (S[c[1]] and ": ON" or ": off"))
+  end) end
+end
+
+registerForEvent("onOverlayOpen", function() cetOpen = true end)
+registerForEvent("onOverlayClose", function() cetOpen = false end)
+registerForEvent("onDraw", function()
+  if not cetOpen then return end
+  if ImGui.Begin("Game Mod Helper cheats", ImGuiWindowFlags.AlwaysAutoResize) then
+    for _, c in ipairs(LIST) do if not c[2] then ImGui.TextDisabled(c[1]) else
+      local on, changed = ImGui.Checkbox(c[2], S[c[1]] ~= nil)
+      if changed then set(c[1], on and (c[4] or 1) or 0) end
+      if c[3] == "number" and S[c[1]] then
+        ImGui.SameLine(); ImGui.SetNextItemWidth(140)
+        local v, used = ImGui.InputFloat("##" .. c[1], S[c[1]], c[1] == "carry" and 100 or 0.5)
+        if used and v &gt; 0 then set(c[1], v) end
+      end
+    end end
+    ImGui.Text(message)
+  end
+  ImGui.End()
+end)
+]==]
+</LuaScript>
+</CheatTable>
