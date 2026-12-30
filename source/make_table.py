@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Makes Cyberpunk2077-GameModHelper.CT from the list of cheats."""
-import re, xml.sax.saxutils as x
+import re, sys, xml.sax.saxutils as x
+# make_table.py               the published table
+# make_table.py --test a      test version A: with smart.lua
+# make_table.py --test b      test version B: A and keyboard shortcuts
+test = sys.argv[2] if sys.argv[1:2] == ["--test"] else ""
+KEYS = {"health": 1, "stamina": 2, "ammo": 3, "noreload": 4, "onehit": 5, "ram": 6, "cyberware": 7, "stealth": 8, "nopolice": 9} if test == "b" else {}
 lua = open("GameModHelperCheats/init.lua", encoding="utf-8").read()
 groups, info = [], {}
 block = lua[lua.index("local LIST = {"):lua.index("local LIMIT")]
@@ -183,14 +188,18 @@ end
 GAMESCRIPT = [==[@@]==]
 '''
 assert ']==]' not in lua
+if test: script = script.replace('GAMESCRIPT = [==[', open('smart.lua', encoding='utf-8').read() + 'GAMESCRIPT = [==[')
 script = script.replace('@@', lua)
 n = 0
-def entry(text, on, off):
+def hotkey(number):   # a number of the numeric keypad: the game does not use it, Alt draws the weapon
+    return "" if not number else ("<Hotkeys><Hotkey><Action>Toggle Activation</Action><Keys><Key>%d</Key></Keys><ID>0</ID></Hotkey></Hotkeys>" % (96 + number))
+def entry(text, on, off, key=None):
     global n
     n += 1
+    if test: on = "gmh.rec = gmh.line(memrec, [=[%s]=])\n%s" % (text, on)
     body = "{$lua}\nif syntaxcheck then return end\n[ENABLE]\n%s\n[DISABLE]\n%s\n" % (on, off)
     return ("<CheatEntry><ID>%d</ID><Description>%s</Description><VariableType>Auto Assembler Script</VariableType>"
-            "<AssemblerScript>%s</AssemblerScript></CheatEntry>\n" % (n, x.quoteattr(text).join(("", "")) if '"' in text else x.escape('"%s"' % text), x.escape(body)))
+            "<AssemblerScript>%s</AssemblerScript>%s</CheatEntry>\n" % (n, x.quoteattr(text).join(("", "")) if '"' in text else x.escape('"%s"' % text), x.escape(body), hotkey(key)))
 def group(text, inner):
     global n
     n += 1
@@ -201,9 +210,10 @@ for title, names in groups:
     inner = ""
     for k in names:
         _, text, kind, default = info[k]
-        inner += entry(text, "gmh.set('%s', 1)" % k if kind == "bool" else "gmh.askset('%s', '%s', %s, gmh.line(memrec, '%s'))" % (k, text, default, text), "gmh.off('%s')" % k)
+        if k in KEYS: text += "  [Num %d]" % KEYS[k]
+        inner += entry(text, "gmh.set('%s', 1)" % k if kind == "bool" else "gmh.askset('%s', '%s', %s, gmh.line(memrec, '%s'))" % (k, text, default, text), "gmh.off('%s')" % k, KEYS.get(k))
     for k, t, d in once.get(title, []):
         inner += entry(t, "gmh.once('%s', 1, gmh.line(memrec, '%s'))" % (k, t) if d is None else "gmh.askonce('%s', '%s', %d, gmh.line(memrec, '%s'))" % (k, t, d, t), "")
     out += group(title, inner)
-open("Cyberpunk2077-GameModHelper.CT", "w", encoding="utf-8").write(
+open("Cyberpunk2077-TEST-%s.CT" % test.upper() if test else "Cyberpunk2077-GameModHelper.CT", "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="utf-8"?>\n<CheatTable CheatEngineTableVersion="45">\n<CheatEntries>\n' + out + "</CheatEntries>\n<UserdefinedSymbols/>\n<LuaScript>" + x.escape(script) + "</LuaScript>\n</CheatTable>\n")

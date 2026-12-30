@@ -590,7 +590,7 @@ end
 GAMESCRIPT = [==[-- Game Mod Helper: single-player cheats for Cyberpunk 2077 (needs Cyber Engine Tweaks).
 -- Own work, uses only the game's own script functions. Free for everyone, not to be sold. See LICENSE.
 -- The Cheat Engine table writes "state.txt" in this folder. This script reads it and answers in "status.txt".
-local VERSION = "0.2.1"
+local VERSION = "0.2.3"
 local TAG = "GameModHelper"
 
 local S = {}                 -- what is switched on: name -&gt; number
@@ -798,6 +798,22 @@ local function every_tenth(p)
   if S.cyberware then fill(p, "SandevistanCharge", "BerserkCharge", "OpticalCamoCharges", "CWMaskCharges") end
 end
 
+-- carrying weight: the game multiplies what we add with the bonuses of the character, so look at the result and correct it
+local load
+local function carry_weight(p, id)
+  if not S.carry then load = nil; return stat(p, "carry") end
+  local now, old = Game.GetStatsSystem():GetStatValue(id, gamedataStatType.CarryCapacity), mods.carry
+  if not old then load = {base = now, times = 1} end
+  if load.want ~= S.carry then load.want, load.tries = S.carry, 0
+  elseif load.tries &lt; 4 and old and old.value ~= 0 and math.abs(now - S.carry) &gt; 0.5 then
+    load.tries = load.tries + 1
+    local times = (now - load.base) / old.value
+    if times &lt; 0.05 then return end
+    load.times = times
+  else return end
+  stat(p, "carry", "CarryCapacity", "Additive", (S.carry - load.base) / load.times)
+end
+
 local was = {}
 local function every_half(p)
   local id, G = p:GetEntityID(), Game.GetGodModeSystem()
@@ -815,10 +831,7 @@ local function every_half(p)
     local P = Game.GetScriptableSystemsContainer():Get("PreventionSystem")
     if P then P:TogglePreventionSystem(not S.nopolice) end
   end
-  if S.carry and S.carry ~= was.carry then
-    local base = Game.GetStatsSystem():GetStatValue(id, gamedataStatType.CarryCapacity) - (mods.carry and mods.carry.value or 0)
-    stat(p, "carry", "CarryCapacity", "Additive", S.carry - base)
-  elseif not S.carry then stat(p, "carry") end
+  carry_weight(p, id)
   stat(p, "healthregen1", "HealthInCombatRegenRate", "Multiplier", S.healthregen)
   stat(p, "healthregen2", "HealthOutOfCombatRegenRate", "Multiplier", S.healthregen)
   stat(p, "ramregen", "MemoryRegenRate", "Multiplier", S.ramregen)

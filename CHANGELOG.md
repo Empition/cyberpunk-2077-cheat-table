@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 - 31 December 2026
+- **"Max carrying weight" now gives exactly the number you type.** Before, the game multiplied it with the bonuses of the character: 2345 became 3410.
+
+The game script inside is new (0.2.3). The table asks once if it may replace the old one; then restart the game. Everything else is unchanged.
+Tested in Cyberpunk 2077 2.51 (GOG, Linux): 1000 typed, 1000 shown in the game.
+
 ## 0.2.2 - 28 December 2026
 Now works in the free [Cheat Engine for Linux by wleeaf](https://github.com/wleeaf/cheat-engine-linux) (tested with 1.3.1) too.
 - Entries that ask for a number ("set to", multipliers) always used the preset number there, because that program has no question window. The table now shows its own.
