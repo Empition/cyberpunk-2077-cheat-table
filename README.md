@@ -10,7 +10,7 @@ A free table for [Cheat Engine](https://www.cheatengine.org/) with 58 entries, f
 
 1. Cyberpunk 2077, version 2.51
 2. [Cyber Engine Tweaks](https://www.nexusmods.com/cyberpunk2077/mods/107), a free and well-known mod. The table works through it.
-3. Cheat Engine 7.x, or on Linux the free [Cheat Engine for Linux by wleeaf](https://github.com/wleeaf/cheat-engine-linux) ([how to start it](#free-cheat-engine-for-linux))
+3. Cheat Engine 7.x, or on Linux the free [Cheat Engine Extended](https://github.com/Empition/cheat-engine-extended) ([how to start it](#cheat-engine-for-linux))
 
 **Back up your saves first.** The game saves by itself, and changed levels, points and money stay in the save.
 
@@ -36,15 +36,19 @@ The on/off cheats also work without Cheat Engine: open the Cyber Engine Tweaks m
 
 ![The same cheats in the game](docs/images/4-in-game-menu.jpg)
 
-## Free Cheat Engine for Linux
+## Cheat Engine for Linux
 
-This program does not let tables write files, and our table has to write its choices to a file. So start it from a terminal like this:
+Version 0.2.3 of this table was made and tested with [Cheat Engine Extended 0.0.1](https://github.com/Empition/cheat-engine-extended), our free edition of the program by wleeaf. It is easy to [install](https://github.com/Empition/cheat-engine-extended#install).
+
+This table has to write its choices to a file, and the program blocks that at first. So open it from the start menu with **Cheat Engine Extended (trusted tables)**.
+
+The original [Cheat Engine for Linux 1.3.1](https://github.com/wleeaf/cheat-engine-linux) works too. Start it from a terminal like this:
 
 ```
 CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-GameModHelper.CT
 ```
 
-**Please note:** this switches off a protection. Scripts in *any* table you open in that window can then change files and run commands on your PC. Use it only for tables you trust, and start the program normally for everything else.
+**Please note:** both ways switch off a protection. Scripts in *any* table you open in that window can then change files and run commands on your PC. Use it only for tables you trust, and start the program normally for everything else.
 
 ## All cheats
 
