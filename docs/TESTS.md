@@ -31,5 +31,5 @@ With a stand-in for the game, in 1.3.1: install question (yes and cancel), numbe
 In the official 7.7.3.1 with the same stand-in: multiplier on and off, one-time entry.
 
 ## Version 0.2.3, 30 and 31 Dec 2026: carrying weight
-- In the game (2.51, GOG, GE-Proton 11-19, Nobara 44): a test build of the table with the same game script offered to replace 0.2.1 by 0.2.3; after a restart, "Max carrying weight" 1000 gave 1000 in the inventory.
+- In the game (2.51, GOG, GE-Proton 11-19, Nobara 44): a test build of the table with the same game script offered to replace 0.2.1 by 0.2.3; after a restart, "Max carrying weight" 1000 gave 1000 in the inventory. Table 0.2.3 itself, 31 Dec: 2345 gave 2345.
 - Without the game: the new function with bonuses of x0.8, x1, x1.45 and x3 always reaches the number, also after changing it and after switching off and on.
