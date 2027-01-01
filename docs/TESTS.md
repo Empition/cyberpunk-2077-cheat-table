@@ -34,3 +34,11 @@ In the official 7.7.3.1 with the same stand-in: multiplier on and off, one-time 
 - In the game (2.51, GOG, GE-Proton 11-19, Nobara 44): a test build of the table with the same game script offered to replace 0.2.1 by 0.2.3; after a restart, "Max carrying weight" 1000 gave 1000 in the inventory. Table 0.2.3 itself, 31 Dec: 2345 gave 2345.
 - Without the game: the new function with bonuses of x0.8, x1, x1.45 and x3 always reaches the number, also after changing it and after switching off and on.
 - Program used: Cheat Engine Extended 0.0.1. During the tests it was still called "Extended 1" (30 Dec) and "Extended 2" (31 Dec). After Extended 2 only the name, the version, the web addresses and the installer were changed.
+
+## Version 0.3.0, 1 Jan 2027: cyberware stays on
+In the game (2.51, GOG, GE-Proton 11-19, Nobara 44), with all four implants at once (mod Cyberware-EX). Charge and effects read from the running game:
+- Optical Camo, started with its key: still on after 18 seconds (normal: 10), charge between 98 and 99 %. The same key switched it off, ready again at once
+- Sandevistan, started with its key: still on after 25 seconds (normal: 10). The same key switched it off
+- Berserk: still on after 30 seconds (normal: 19). Overclock: still on after 33 seconds (normal: 20). Both started and stopped by a script, with the game's own functions
+- Entry unticked: Sandevistan runs down and ends as usual
+- Not tested: without Cyberware-EX, the other kinds of Sandevistan and Berserk, in a long fight

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 1 January 2027
+- **Sandevistan, Berserk, Optical Camo and Overclock now stay on until you switch them off.** Before, they were refilled all the time, made a clicking sound and could still end by themselves. Overclock is new in this entry.
+- **The camouflage can be switched off** with the same key while the entry is ticked. The game itself has no "off" for it.
+- The face mask (Behavioral Imprint-synced Faceplate) is no longer changed by this entry.
+
+The game script inside is new (0.3.0). The table asks once if it may replace the old one; then restart the game. Everything else is unchanged.
+Tested in Cyberpunk 2077 2.51 (GOG, Linux) with [Cheat Engine Extended 0.0.3](https://github.com/Empition/cheat-engine-extended). Not tested: Windows, Steam, Epic.
+
 ## 0.2.3 - 31 December 2026
 - **"Max carrying weight" now gives exactly the number you type.** Before, the game multiplied it with the bonuses of the character: 2345 became 3410.
 

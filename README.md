@@ -38,7 +38,7 @@ The on/off cheats also work without Cheat Engine: open the Cyber Engine Tweaks m
 
 ## Cheat Engine for Linux
 
-Version 0.2.3 of this table was made and tested with [Cheat Engine Extended 0.0.1](https://github.com/Empition/cheat-engine-extended), our free edition of the program by wleeaf. It is easy to [install](https://github.com/Empition/cheat-engine-extended#install).
+Version 0.3.0 of this table was made and tested with [Cheat Engine Extended 0.0.3](https://github.com/Empition/cheat-engine-extended), our free edition of the program by wleeaf. It is easy to [install](https://github.com/Empition/cheat-engine-extended#install).
 
 This table has to write its choices to a file, and the program blocks that at first. So open it from the start menu with **Cheat Engine Extended (trusted tables)**.
 
@@ -60,7 +60,7 @@ CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-Game
 | Weapons | No reload, super accuracy, no recoil |
 | Enemies | One-hit kills, damage multiplier |
 | Game | Freeze Breach Protocol timer, freeze daytime, advance 1 hour, game speed |
-| Extra | Endless ammo, unlimited Sandevistan / Berserk / camo, unlimited oxygen, money does not go down, jump height, no fall damage, police ignores you |
+| Extra | Endless ammo, Sandevistan, Berserk, Optical Camo and Overclock stay on until you switch them off, unlimited oxygen, money does not go down, jump height, no fall damage, police ignores you |
 
 ## Good to know
 
@@ -68,6 +68,8 @@ CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-Game
 - All switches are off again after every game start.
 - **Do not press "Reload Mods"** in Cyber Engine Tweaks while playing. It froze the game once.
 - Double jump does not work in safe zones such as your apartment. The game blocks it there.
+- **Sandevistan, Berserk, Optical Camo, Overclock:** while the entry is ticked, they stay on until you press their key again. The game itself has no "off" for the camouflage, so the table adds it: the same key switches it off. They are ready again at once.
+- **Several cheats with one key, or two tables at once:** see [Cheat Engine Extended](https://github.com/Empition/cheat-engine-extended#cheat-tables) 0.0.3 or newer.
 - Not tested yet: projectile launcher, stealth in a fight, fitting new cyberware with the capacity cheat.
 
 ## Remove it

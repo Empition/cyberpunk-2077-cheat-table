@@ -1,7 +1,7 @@
 -- Game Mod Helper: single-player cheats for Cyberpunk 2077 (needs Cyber Engine Tweaks).
 -- Own work, uses only the game's own script functions. Free for everyone, not to be sold. See LICENSE.
 -- The Cheat Engine table writes "state.txt" in this folder. This script reads it and answers in "status.txt".
-local VERSION = "0.2.3"
+local VERSION = "0.3.0"
 local TAG = "GameModHelper"
 
 local S = {}                 -- what is switched on: name -> number
@@ -56,7 +56,7 @@ local LIST = {
   {"gamespeed", "Game speed (0.5 = half)", "number", 0.5},
   {"Extra (not in Wand)"},
   {"ammo", "Endless ammo (reserve stays the same)", "bool"},
-  {"cyberware", "Unlimited Sandevistan, Berserk, camo", "bool"},
+  {"cyberware", "Sandevistan, Berserk, camo, Overclock: stay on until you switch them off", "bool"},
   {"oxygen", "Unlimited oxygen", "bool"},
   {"money", "Money does not go down", "bool"},
   {"jump", "Jump height multiplier", "number", 2},
@@ -185,6 +185,52 @@ local function watch_bag(p)
   bag = new
 end
 
+-- Sandevistan, Berserk, Optical Camo and Overclock: once switched on they stay on. Each has a charge that runs down and an effect with
+-- an end time; both are put back before they get low. The charge is kept just below full: at "full" the game plays its "recharged" sound
+-- and accepts a new start, so it clicked all the time. The face mask is left alone.
+local STAY = {
+  {pool = "SandevistanCharge", kind = "Sandevistan"}, {pool = "BerserkCharge", kind = "Berserk"},
+  {pool = "OpticalCamoCharges", tag = "CamoActiveOnPlayer"}, {pool = "CyberdeckOverclock", name = "BaseStatusEffect.Intelligence_Central_Milestone_3_Overclock_Buff"}}
+local NEARLY = 99          -- per cent
+local listens             -- the game tells the player script about the camouflage key only when asked
+local function running(c, id)
+  local E = Game.GetStatusEffectSystem()
+  if c.tag then return E:GetAppliedEffectsWithTag(id, c.tag) end
+  if c.kind then return E:GetAppliedEffectsOfType(id, gamedataStatusEffectType[c.kind]) end
+  return E:GetAppliedEffectsWithID(id, c.name)
+end
+local function stay_on(p)
+  local Z, id = Game.GetStatPoolsSystem(), p:GetEntityID()
+  if not listens then p:RegisterInputListener(p, "UseCombatGadget"); listens = true end
+  for _, c in ipairs(STAY) do
+    local pool, list = gamedataStatPoolType[c.pool], running(c, id) or {}
+    if #list > 0 then
+      Z:RequestSettingStatPoolValue(id, pool, NEARLY, p, true)
+      c.ends = c.ends or {}
+      for _, e in ipairs(list) do
+        local what, left = e:GetRecord():GetID(), e:GetRemainingDuration()
+        local key = tostring(what.hash)
+        if left > 0 then
+          local full = math.max(c.ends[key] or 0, left)
+          c.ends[key] = full
+          if left < full * 0.8 then Game.GetStatusEffectSystem():SetStatusEffectRemainingDuration(id, what, full) end
+        end
+      end
+    elseif Z:GetStatPoolMaxPointValue(id, pool) > 0 then
+      c.ends = nil
+      if Z:GetStatPoolValue(id, pool, true) < 99.9 then Z:RequestSettingStatPoolMaxValue(id, pool, p) end     -- ready again at once
+    end
+  end
+end
+-- the game has no "off" for the camouflage, because it normally ends by itself: the same key switches it off
+local function camo_key(p)
+  local id, off = p:GetEntityID(), false
+  local item = EquipmentSystem.GetData(p):GetItemIDFromHotkey(EHotkey.RB)
+  if not ItemID.IsValid(item) or TweakDBInterface.GetItemRecord(ItemID.GetTDBID(item)):FriendlyName() ~= "OpticalCamo" then return end
+  for _, e in ipairs(running(STAY[3], id) or {}) do StatusEffectHelper.RemoveStatusEffect(p, e:GetRecord():GetID()); off = true end
+  return off
+end
+
 local partIDs, quickIDs, breach
 local function every_tenth(p)
   if S.stamina then fill(p, "Stamina") end
@@ -206,7 +252,7 @@ local function every_tenth(p)
       end
     end
   end
-  if S.cyberware then fill(p, "SandevistanCharge", "BerserkCharge", "OpticalCamoCharges", "CWMaskCharges") end
+  if S.cyberware then stay_on(p) end
 end
 
 -- carrying weight: the game multiplies what we add with the bonuses of the character, so look at the result and correct it
@@ -369,12 +415,17 @@ registerForEvent("onInit", function()
     end
     if S.defense and to and to:IsPlayer() then hit.attackComputed:MultAttackValue(1 / S.defense) end
   end)
+  Observe("PlayerPuppet", "OnAction", function(self, action)
+    if not S.cyberware or ListenerAction.GetName(action).value ~= "UseCombatGadget" or not ListenerAction.IsButtonJustPressed(action) then return end
+    local p = player()
+    if p then pcall(camo_key, p) end
+  end)
   ObserveAfter("DoubleJumpEvents", "OnEnter", function(_, context)
     if S.doublejump then context:SetPermanentIntParameter("currentNumberOfJumps", 0, true) end
   end)
   ObserveAfter("HackingMinigameGameController", "OnInitialize", function(this) breach = this end)
   Observe("HackingMinigameGameController", "OnUninitialize", function() breach = nil end)
-  Observe("PlayerPuppet", "OnGameAttached", function() mods, keep, was, steady, last, bag, breach = {}, {}, {}, {}, {}, nil, nil end)      -- a save was loaded: put everything back
+  Observe("PlayerPuppet", "OnGameAttached", function() mods, keep, was, steady, last, bag, breach, listens = {}, {}, {}, {}, {}, nil, nil, nil end)      -- a save was loaded: put everything back
   draw = true
   tell("ready, version " .. VERSION)
 end)
