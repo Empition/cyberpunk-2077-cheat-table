@@ -56,7 +56,7 @@ local LIST = {
   {"gamespeed", "Game speed (0.5 = half)", "number", 0.5},
   {"Extra (not in Wand)"},
   {"ammo", "Endless ammo (reserve stays the same)", "bool"},
-  {"cyberware", "Sandevistan, Berserk, camo, Overclock: stay on until you switch them off", "bool"},
+  {"cyberware", "Unlimited Sandevistan, Berserk, camo, Overclock", "bool"},
   {"oxygen", "Unlimited oxygen", "bool"},
   {"money", "Money does not go down", "bool"},
   {"jump", "Jump height multiplier", "number", 2},

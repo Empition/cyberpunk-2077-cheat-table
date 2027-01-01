@@ -60,7 +60,7 @@ CECORE_LUA_ALLOW_UNSAFE=1 ./CheatEngine-1.3.1-x86_64.AppImage Cyberpunk2077-Game
 | Weapons | No reload, super accuracy, no recoil |
 | Enemies | One-hit kills, damage multiplier |
 | Game | Freeze Breach Protocol timer, freeze daytime, advance 1 hour, game speed |
-| Extra | Endless ammo, Sandevistan, Berserk, Optical Camo and Overclock stay on until you switch them off, unlimited oxygen, money does not go down, jump height, no fall damage, police ignores you |
+| Extra | Endless ammo, unlimited Sandevistan / Berserk / camo / Overclock (they stay on until you switch them off), unlimited oxygen, money does not go down, jump height, no fall damage, police ignores you |
 
 ## Good to know
 
